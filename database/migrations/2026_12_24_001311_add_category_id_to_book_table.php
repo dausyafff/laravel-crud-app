@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('book', function (Blueprint $table) {
-            $table->foreignId("category_id")->nullable()->constrained("categories")->onDelete("set null");
+        Schema::table('books', function (Blueprint $table) {
+            $table->foreignId('category_id')->nullable()->constrained()->onDelete('set null');
         });
     }
 
@@ -21,8 +21,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('book', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('category_id');
+        Schema::table('books', function (Blueprint $table) {
+            $table->dropForeign('books_category_id_foreign');
+            $table->dropColumn('category_id');
         });
     }
 };

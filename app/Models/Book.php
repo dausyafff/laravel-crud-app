@@ -15,10 +15,16 @@ class Book extends Model
         'year',
         'stock',
         'description',
+        "category_id"
     ];
 
     protected $casts = [
         'year' => 'integer',
         'stock' => 'integer',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }
