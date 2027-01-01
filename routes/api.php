@@ -5,6 +5,9 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
+
+//  App\Models\User::create(['name' => 'Admin', 'email' => 'admin@test.com', 'p
+// assword' => bcrypt('12345677')]);  
 // Publik
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
